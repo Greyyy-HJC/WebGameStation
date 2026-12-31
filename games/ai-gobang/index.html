@@ -1,91 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI 五子棋 · WebGameStation</title>
-    <meta
-      name="description"
-      content="在 WebGameStation 上体验 AI 五子棋，与智能电脑对手展开博弈，支持多难度和策略切换。"
-    />
-    <link rel="stylesheet" href="../../styles/base.css" />
-    <link rel="stylesheet" href="../../styles/home.css" />
-    <link rel="stylesheet" href="../../styles/game-detail.css" />
-  </head>
-  <body>
-    <div class="game-app">
-      <a class="crumbs" href="../../">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="16" height="16">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m15 19-7-7 7-7" />
-        </svg>
-        返回首页
-      </a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-JwFGrKribUzfUWrrjnvx3oaTzIFORRk267wUPYIBQwE='">
+<title>五子棋已迁至新站 · Jinchen</title>
+<link rel="canonical" href="https://play.jinchen.space/Web_Gobang/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#222c29;font:1rem/1.7 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:1.2rem}
+main{max-width:31rem;border-top:4px solid #166554;padding:1.4rem 0}
+small{color:#166554;letter-spacing:.09em;font-weight:650}
+h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.3;margin:.6em 0}
+p{margin:.75em 0}
+#status{font-weight:650}
+a{display:inline-block;background:#12574a;color:white;border-radius:.6rem;text-decoration:none;font-weight:600;padding:.75rem 1.3rem;margin-top:.6rem}
+a:focus-visible{outline:3px solid #a54c16;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<small>JINCHEN / PLAY</small>
+<h1>五子棋已迁至新站</h1>
+<p id="status" role="status">暂时无法确认旧站记录，请手动前往新站。</p>
+<p>旧记录未迁移。此页不会导出、上传、覆盖或删除记录。新站不能直接读取旧站数据，请保留原浏览器的站点数据。</p>
+<p>HTTP 和 HTTPS 的记录相互独立。此页只能判断当前协议下的情况，不能确认另一边是否有记录。</p>
+<noscript><p>JavaScript 已关闭，无法检查旧记录。请用下方链接前往新站，游戏运行需要 JavaScript。</p></noscript>
+<a id="go" target="_top" rel="noreferrer noopener" href="https://play.jinchen.space/Web_Gobang/">前往五子棋 →</a>
+</main>
+<script>
+(() => {
+  "use strict";
+  const note = document.getElementById("status");
+  if (location.origin !== "https://jinchen.space" && location.origin !== "http://jinchen.space") return;
+  if (window.self !== window.top) {
+    note.textContent = "这是内嵌页面，无法确认旧记录。请在新站打开游戏。";
+    return;
+  }
+  try {
+    const storage = window.localStorage;
+    if (!storage) throw new Error();
 
-      <header class="game-hero">
-        <div class="game-tags">
-          <span class="game-tag">策略</span>
-          <span class="game-tag">AI 对战</span>
-          <span class="game-tag">双人模式</span>
-        </div>
-        <h1>AI 五子棋</h1>
-        <p>
-          与智能电脑对手展开随时随地的五子棋对战。支持调整 AI 策略、难度与禁手规则，界面延续 Apple 风格设计，适合从新手到高手的所有玩家。
-        </p>
-        <div class="game-meta">
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 18v4m7-16-3 16H8L5 6" />
-            </svg>
-            纯前端运行
-          </span>
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15.5a6.75 6.75 0 1 0 0-13.5 6.75 6.75 0 0 0 0 13.5Zm0 0V22" />
-            </svg>
-            GitHub Pages 托管
-          </span>
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13.5 5.5 12 7l-1.5-1.5M12 7v6" />
-            </svg>
-            支持深度学习评估
-          </span>
-        </div>
-      </header>
-
-      <section class="game-panel">
-        <div class="game-actions">
-          <a class="button button-primary" href="https://jinchen.space/Web_Gobang/" target="_blank" rel="noreferrer noopener">
-            在新标签页游玩
-          </a>
-          <a class="button button-ghost" href="https://github.com/Greyyy-HJC/Web_Gobang" target="_blank" rel="noreferrer noopener">
-            查看源码
-          </a>
-        </div>
-
-        <p>
-          当前版本通过 iframe 引用外部托管的 AI 五子棋。后续将把核心游戏文件迁移到本仓库的
-          `games/ai-gobang/` 中，以支持离线运行及自定义主题。
-        </p>
-
-        <div class="iframe-wrapper">
-          <iframe src="https://jinchen.space/Web_Gobang/" title="AI 五子棋" loading="lazy"></iframe>
-        </div>
-
-        <p>
-          如果无法在 iframe 中加载，请点击「在新标签页游玩」按钮。建议使用最新版 Safari、
-          Chrome 或 Edge 浏览器以获得最佳体验。
-        </p>
-      </section>
-
-      <footer class="game-footer">
-        © <span id="game-year"></span> WebGameStation · AI 五子棋。界面与交互灵感来自 Apple 平台设计语言。
-      </footer>
-    </div>
-
-    <script>
-      const year = new Date().getFullYear();
-      document.getElementById('game-year').textContent = year;
-    </script>
-  </body>
+  } catch {
+    note.textContent = "浏览器限制了存储访问，无法确认旧记录。请确认后前往新站。";
+    return;
+  }
+  note.textContent = "正在前往新站。如果没有自动跳转，请用下方链接继续。";
+  try {
+    location.replace("https://play.jinchen.space/Web_Gobang/");
+  } catch {
+    note.textContent = "浏览器阻止了跳转，请用下方链接前往新站。";
+  }
+})();
+</script>
+</body>
 </html>
