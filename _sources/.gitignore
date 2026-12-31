@@ -1,0 +1,26 @@
+# Local inputs, deployment state and build outputs
+.env
+.env.*
+.npmrc
+.netrc
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.sqlite*
+*.log
+*.har
+*.tsbuildinfo
+.DS_Store
+.wrangler/
+.vercel/
+node_modules/
+.next/
+out/
+dist/
+coverage/
