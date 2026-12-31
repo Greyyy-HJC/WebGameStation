@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><script data-watch="v1" data-parts="5" data-gated="no">// Count actual script and style load events. Show an indeterminate bar for startup and navigation.
+(()=>{
+ const cfg=document.currentScript.dataset
+ const target=Number(cfg.parts)
+ let done=0, problem=false, timer, panel, root, hold=cfg.gated==='yes'
+ const en=document.documentElement.lang==='en'
+ const say=(cn,us)=>en?us:cn
+ const prepare=()=>{
+  if(root||!document.body)return
+  panel=document.createElement('div')
+  panel.style.cssText='position:fixed;inset:auto 12px 16px;z-index:2147483646;pointer-events:none;display:flex;justify-content:center'
+  document.body.append(panel)
+  root=panel.attachShadow({mode:'open'})
+  root.innerHTML='<style>section{pointer-events:auto;background:#261d1a;color:#fff8e8;border-radius:12px;padding:12px 18px;max-width:min(86vw,28rem);font:15px/1.4 system-ui;text-align:center}progress[hidden]{display:none}progress{display:block;width:100%;height:9px;margin-top:6px;accent-color:#ffc15e}button,a{display:inline-block;background:#ffe5af;border-radius:8px;color:#342017;border:0;cursor:pointer;margin:10px 4px 0;font:600 14px system-ui;padding:10px}</style><section role="status" aria-live="polite"><span></span><progress></progress><div hidden><button type="button">重试 · Retry</button><a href="/">游戏首页 · Home</a></div></section>'
+  root.querySelector('button').onclick=()=>location.reload()
+ }
+ const hide=()=>{if(!problem){clearTimeout(timer);panel?.remove();root=panel=null}}
+ function show(text,bounded=false){
+  prepare()
+  if(!root)return
+  root.querySelector('span').textContent=text
+  const p=root.querySelector('progress')
+  p.setAttribute('aria-label',text)
+  if(bounded){p.max=target;p.value=done}else p.removeAttribute('value')
+ }
+ function fail(){
+  problem=true;hold=false;clearTimeout(timer)
+  show(say('加载未完成，请检查网络或浏览器设置。','Loading failed. Check your network or browser settings.'))
+  if(root){root.querySelector('div').hidden=false;root.querySelector('progress').hidden=true}
+ }
+ function update(){
+  if(hold)return
+  if(problem)return fail()
+  if(done<target){show(say('正在加载资源','Loading files')+' '+done+' / '+target,true);return}
+  if(document.readyState==='complete'&&(!cfg.arena||document.getElementById('wait')?.hidden))hide()
+  else show(say('正在准备画面…','Preparing the screen…'))
+ }
+ function begin(){hold=false;clearTimeout(timer);timer=setTimeout(fail,45000);update()}
+ const part=e=>e.target?.hasAttribute?.('data-gamepart')
+ document.addEventListener('load',e=>{if(part(e)){done++;update()}},true)
+ window.addEventListener('error',e=>{if(part(e)||e.error)fail()},true)
+ document.addEventListener('readystatechange',update)
+ window.addEventListener('load',update)
+ window.addEventListener('pageshow',()=>{if(!problem)update()})
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]')
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.origin!==location.origin||a.pathname===location.pathname)return
+  clearTimeout(timer);timer=setTimeout(fail,30000)
+  show(say('正在打开…','Opening…'))
+ })
+ window.gameLoad={begin,fail,update}
+
+ if(self===top)window.addEventListener('load',()=>{
+  const tip=document.createElement('div')
+  tip.setAttribute('role','status')
+  tip.id='progress-note'
+  tip.textContent=(document.documentElement.lang||'').startsWith('en')?'Saves from the original site won’t sync automatically.':'原站存档不会自动同步。'
+  tip.style.cssText='position:fixed;z-index:2147483630;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:7px;pointer-events:none;text-align:center;width:max-content;max-width:90vw;padding:6px 12px;color:#fff9ec;background:#231e1bf2;font:14px/1.45 system-ui'
+  document.body.append(tip)
+  setTimeout(()=>tip.remove(),6500)
+ },{once:true})
+
+ if(!hold)begin()
+})()
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>魔塔试炼</title>
+    <meta
+      name="description"
+      content="体验魔塔试炼，操控勇者探索楼层、挑战怪物并收集道具的轻量 RPG 小游戏。"
+    />
+    <link rel="stylesheet" href="../styles/base.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/home.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/game-detail.css"  data-gamepart="">
+    <link rel="stylesheet" href="./magic-tower.css"  data-gamepart="">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23542621%22/%3E%3Cpath d=%22M11 7L25 16L11 25Z%22 fill=%22%23fff3dc%22/%3E%3C/svg%3E"></head>
+  <body>
+    <div class="game-app">
+      <div class="game-topbar">
+        <a class="crumbs" href="/#more" data-i18n-key="crumbs.home">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="16" height="16">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m15 19-7-7 7-7" />
+          </svg>
+          返回小游戏
+        </a>
+        <div class="game-top-actions">
+          <button class="lang-toggle" type="button" aria-label="切换中文与英文界面" data-i18n-key="controls.toggle">
+            中 / EN
+          </button>
+          <nav class="site-links" aria-label="作者链接" data-i18n-key="nav.links">
+            <a
+              class="icon-link"
+              href="https://jinchen.space"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="作者主页"
+              data-i18n-key="nav.author"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                  d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.5 9h17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <header class="game-hero">
+        <div class="game-tags">
+          <span class="game-tag" data-i18n-key="hero.tags.rpg">RPG</span>
+          <span class="game-tag" data-i18n-key="hero.tags.strategy">策略</span>
+          <span class="game-tag" data-i18n-key="hero.tags.retro">复古冒险</span>
+        </div>
+        <h1 data-i18n-key="hero.title">魔塔试炼</h1>
+        <p data-i18n-key="hero.description">
+          引导勇者穿梭扩建后的魔塔迷宫，营救被困的旅人，与神秘 NPC 对话，收集强力装备并击败更危险的守卫者。
+        </p>
+        <div class="game-meta">
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 4h16v16H4z" />
+            </svg>
+            <span data-i18n-key="hero.meta.grid">11×11 多层迷宫</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span data-i18n-key="hero.meta.controls">方向键与触控操作</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 9l3 3 7-7" />
+            </svg>
+            <span data-i18n-key="hero.meta.goal">解锁塔心守卫的封印</span>
+          </span>
+        </div>
+      </header>
+
+      <section class="game-panel" id="play">
+        <div class="game-panel-header">
+          <h2 data-i18n-key="panel.heading">塔内试炼</h2>
+          <p data-i18n-key="panel.description">
+            利用方向键或触控按钮在魔塔内移动。提前预览战斗结果，探索牢房与密室，与 NPC 交谈获取线索，并收集装备强化自己。
+          </p>
+        </div>
+
+        <div class="tower-layout">
+          <div class="tower-stage">
+            <div id="tower-grid" class="tower-grid" role="grid" aria-label="魔塔楼层" aria-describedby="tower-status"></div>
+            <p id="tower-status" class="tower-status" data-i18n-key="game.status.ready">
+              利用方向键或下方按钮开始探索魔塔。
+            </p>
+            <div class="tower-controls" aria-label="方向控制" data-i18n-key="controls.pad">
+              <button class="tower-control" type="button" data-dir="up" data-icon="↑">
+                <span class="tower-control-icon" aria-hidden="true">↑</span>
+                <span class="tower-control-label" data-i18n-key="controls.up">上</span>
+              </button>
+              <div class="tower-control-middle">
+                <button class="tower-control" type="button" data-dir="left" data-icon="←">
+                  <span class="tower-control-icon" aria-hidden="true">←</span>
+                  <span class="tower-control-label" data-i18n-key="controls.left">左</span>
+                </button>
+                <button class="tower-control" type="button" data-dir="down" data-icon="↓">
+                  <span class="tower-control-icon" aria-hidden="true">↓</span>
+                  <span class="tower-control-label" data-i18n-key="controls.down">下</span>
+                </button>
+                <button class="tower-control" type="button" data-dir="right" data-icon="→">
+                  <span class="tower-control-icon" aria-hidden="true">→</span>
+                  <span class="tower-control-label" data-i18n-key="controls.right">右</span>
+                </button>
+              </div>
+            </div>
+            <div class="tower-dialog-backdrop hidden" id="tower-dialog-backdrop"></div>
+            <section class="tower-dialog hidden" id="combat-dialog" role="dialog" aria-modal="true" aria-labelledby="combat-title">
+              <header class="tower-dialog-header">
+                <h3 id="combat-title" data-i18n-key="combat.heading">战斗预览</h3>
+                <p class="tower-dialog-sub" data-i18n-key="combat.prompt">遭遇怪物，是否要发动攻击？</p>
+              </header>
+              <div class="tower-dialog-body">
+                <div class="combat-side">
+                  <h4 data-i18n-key="combat.hero">勇者</h4>
+                  <ul class="stat-list">
+                    <li><span data-i18n-key="stats.hp">生命</span><span id="combat-hero-hp">220</span></li>
+                    <li><span data-i18n-key="stats.attack">攻击</span><span id="combat-hero-atk">28</span></li>
+                    <li><span data-i18n-key="stats.defense">防御</span><span id="combat-hero-def">12</span></li>
+                  </ul>
+                </div>
+                <div class="combat-side">
+                  <h4 id="combat-monster-name">史莱姆</h4>
+                  <ul class="stat-list">
+                    <li><span data-i18n-key="stats.hp">生命</span><span id="combat-monster-hp">60</span></li>
+                    <li><span data-i18n-key="stats.attack">攻击</span><span id="combat-monster-atk">18</span></li>
+                    <li><span data-i18n-key="stats.defense">防御</span><span id="combat-monster-def">6</span></li>
+                    <li><span data-i18n-key="combat.reward">奖励</span><span id="combat-monster-reward">18</span></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="combat-outcome" id="combat-outcome" data-i18n-key="combat.expected">预计损失 0 生命。</p>
+              <div class="tower-dialog-actions">
+                <button class="button" type="button" id="combat-confirm" data-i18n-key="combat.attack">发动攻击</button>
+                <button class="button button-ghost" type="button" id="combat-cancel" data-i18n-key="combat.cancel">暂不战斗</button>
+              </div>
+            </section>
+            <section class="tower-dialog hidden" id="shop-dialog" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+              <header class="tower-dialog-header">
+                <h3 id="shop-title" data-i18n-key="shop.heading">旅人商店</h3>
+                <p class="tower-dialog-sub" data-i18n-key="shop.prompt">使用金币购买补给与强化。</p>
+              </header>
+              <div class="tower-dialog-body">
+                <p class="shop-coins" id="shop-coins" data-i18n-key="shop.coins">当前金币：0</p>
+                <ul class="shop-items" id="shop-items"></ul>
+              </div>
+              <div class="tower-dialog-actions">
+                <button class="button button-ghost" type="button" id="shop-close" data-i18n-key="shop.close">离开商店</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="tower-sidebar">
+            <div class="tower-scorecard">
+              <h3 data-i18n-key="scoreboard.heading">冒险状态</h3>
+              <dl class="stats-grid">
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.hp">生命</dt>
+                  <dd id="stat-hp">220</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.attack">攻击</dt>
+                  <dd id="stat-atk">28</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.defense">防御</dt>
+                  <dd id="stat-def">12</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.keys">钥匙</dt>
+                  <dd id="stat-keys">0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.coins">金币</dt>
+                  <dd id="stat-coins">0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n-key="stats.floor">楼层</dt>
+                  <dd id="stat-floor">1</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="tower-equipment-card">
+              <h3 data-i18n-key="equipment.heading">装备栏</h3>
+              <ul class="tower-equipment" aria-live="polite">
+                <li>
+                  <span data-i18n-key="equipment.slot.weapon">武器</span>
+                  <span id="equipment-weapon" class="equipment-value">-</span>
+                </li>
+                <li>
+                  <span data-i18n-key="equipment.slot.armor">护甲</span>
+                  <span id="equipment-armor" class="equipment-value">-</span>
+                </li>
+                <li>
+                  <span data-i18n-key="equipment.slot.accessory">饰品</span>
+                  <span id="equipment-accessory" class="equipment-value">-</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tower-log-card">
+              <h3 data-i18n-key="log.heading">事件记录</h3>
+              <ul id="tower-log" class="tower-log" aria-live="polite"></ul>
+            </div>
+
+            <button class="button button-ghost tower-restart" type="button" id="restart-btn" data-i18n-key="controls.restart">
+              重新开始
+            </button>
+          </aside>
+        </div>
+
+        <div class="tower-rules" id="rules">
+          <h3 data-i18n-key="rules.heading">玩法说明</h3>
+          <ul>
+            <li data-i18n-key="rules.item1">箭头/WASD 控制勇者移动，遇到怪物会先展示战斗信息再决定是否出手。</li>
+            <li data-i18n-key="rules.item2">击败怪物可获得金币，拾取道具与装备提升能力或恢复生命值。</li>
+            <li data-i18n-key="rules.item3">部分楼层需要钥匙开启大门，亦可用钥匙解锁牢房营救 NPC。</li>
+            <li data-i18n-key="rules.item4">旅人商店与 NPC 可提供补给、装备或剧情线索，合理规划资源。</li>
+            <li data-i18n-key="rules.item5">装备栏可随时查看当前武器、护甲与饰品，必要时更换更强的装备。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        © <span id="game-year"></span>
+        <span data-i18n-key="footer.tagline">魔塔试炼。</span>
+      </footer>
+    </div>
+
+    <section class="tower-dialog hidden" id="npc-dialog" role="dialog" aria-modal="true" aria-labelledby="npc-title">
+      <div class="tower-dialog-header">
+        <h3 id="npc-title" data-i18n-key="npc.heading">塔中邂逅</h3>
+        <p class="tower-dialog-sub" id="npc-role">NPC</p>
+      </div>
+      <div class="tower-dialog-body">
+        <p id="npc-message">……</p>
+        <ul id="npc-lines" class="npc-lines"></ul>
+      </div>
+      <div class="tower-dialog-actions">
+        <button class="button" type="button" id="npc-continue" data-i18n-key="npc.continue">继续冒险</button>
+      </div>
+    </section>
+
+    <script src="./magic-tower.js" data-gamepart=""></script>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><script data-watch="v1" data-parts="5" data-gated="no">// Count actual script and style load events. Show an indeterminate bar for startup and navigation.
+(()=>{
+ const cfg=document.currentScript.dataset
+ const target=Number(cfg.parts)
+ let done=0, problem=false, timer, panel, root, hold=cfg.gated==='yes'
+ const en=document.documentElement.lang==='en'
+ const say=(cn,us)=>en?us:cn
+ const prepare=()=>{
+  if(root||!document.body)return
+  panel=document.createElement('div')
+  panel.style.cssText='position:fixed;inset:auto 12px 16px;z-index:2147483646;pointer-events:none;display:flex;justify-content:center'
+  document.body.append(panel)
+  root=panel.attachShadow({mode:'open'})
+  root.innerHTML='<style>section{pointer-events:auto;background:#261d1a;color:#fff8e8;border-radius:12px;padding:12px 18px;max-width:min(86vw,28rem);font:15px/1.4 system-ui;text-align:center}progress[hidden]{display:none}progress{display:block;width:100%;height:9px;margin-top:6px;accent-color:#ffc15e}button,a{display:inline-block;background:#ffe5af;border-radius:8px;color:#342017;border:0;cursor:pointer;margin:10px 4px 0;font:600 14px system-ui;padding:10px}</style><section role="status" aria-live="polite"><span></span><progress></progress><div hidden><button type="button">重试 · Retry</button><a href="/">游戏首页 · Home</a></div></section>'
+  root.querySelector('button').onclick=()=>location.reload()
+ }
+ const hide=()=>{if(!problem){clearTimeout(timer);panel?.remove();root=panel=null}}
+ function show(text,bounded=false){
+  prepare()
+  if(!root)return
+  root.querySelector('span').textContent=text
+  const p=root.querySelector('progress')
+  p.setAttribute('aria-label',text)
+  if(bounded){p.max=target;p.value=done}else p.removeAttribute('value')
+ }
+ function fail(){
+  problem=true;hold=false;clearTimeout(timer)
+  show(say('加载未完成，请检查网络或浏览器设置。','Loading failed. Check your network or browser settings.'))
+  if(root){root.querySelector('div').hidden=false;root.querySelector('progress').hidden=true}
+ }
+ function update(){
+  if(hold)return
+  if(problem)return fail()
+  if(done<target){show(say('正在加载资源','Loading files')+' '+done+' / '+target,true);return}
+  if(document.readyState==='complete'&&(!cfg.arena||document.getElementById('wait')?.hidden))hide()
+  else show(say('正在准备画面…','Preparing the screen…'))
+ }
+ function begin(){hold=false;clearTimeout(timer);timer=setTimeout(fail,45000);update()}
+ const part=e=>e.target?.hasAttribute?.('data-gamepart')
+ document.addEventListener('load',e=>{if(part(e)){done++;update()}},true)
+ window.addEventListener('error',e=>{if(part(e)||e.error)fail()},true)
+ document.addEventListener('readystatechange',update)
+ window.addEventListener('load',update)
+ window.addEventListener('pageshow',()=>{if(!problem)update()})
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]')
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.origin!==location.origin||a.pathname===location.pathname)return
+  clearTimeout(timer);timer=setTimeout(fail,30000)
+  show(say('正在打开…','Opening…'))
+ })
+ window.gameLoad={begin,fail,update}
+
+ if(self===top)window.addEventListener('load',()=>{
+  const tip=document.createElement('div')
+  tip.setAttribute('role','status')
+  tip.id='progress-note'
+  tip.textContent=(document.documentElement.lang||'').startsWith('en')?'Saves from the original site won’t sync automatically.':'原站存档不会自动同步。'
+  tip.style.cssText='position:fixed;z-index:2147483630;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:7px;pointer-events:none;text-align:center;width:max-content;max-width:90vw;padding:6px 12px;color:#fff9ec;background:#231e1bf2;font:14px/1.45 system-ui'
+  document.body.append(tip)
+  setTimeout(()=>tip.remove(),6500)
+ },{once:true})
+
+ if(!hold)begin()
+})()
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>极光灯阵</title>
+    <meta
+      name="description"
+      content="体验极光灯阵，点击翻转灯面解开 5×5 灯阵谜题的轻量解谜小游戏。"
+    />
+    <link rel="stylesheet" href="../styles/base.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/home.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/game-detail.css"  data-gamepart="">
+    <link rel="stylesheet" href="./lights-out.css"  data-gamepart="">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23542621%22/%3E%3Cpath d=%22M11 7L25 16L11 25Z%22 fill=%22%23fff3dc%22/%3E%3C/svg%3E"></head>
+  <body>
+    <div class="game-app">
+      <div class="game-topbar">
+        <a class="crumbs" href="/#more" data-i18n-key="crumbs.home">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="16" height="16">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m15 19-7-7 7-7" />
+          </svg>
+          返回小游戏
+        </a>
+        <div class="game-top-actions">
+          <button class="lang-toggle" type="button" aria-label="切换中文与英文界面" data-i18n-key="controls.toggle">
+            中 / EN
+          </button>
+          <nav class="site-links" aria-label="作者链接" data-i18n-key="nav.links">
+            <a
+              class="icon-link"
+              href="https://jinchen.space"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="作者主页"
+              data-i18n-key="nav.author"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                  d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.5 9h17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <header class="game-hero">
+        <div class="game-tags">
+          <span class="game-tag" data-i18n-key="hero.tags.puzzle">益智</span>
+          <span class="game-tag" data-i18n-key="hero.tags.logic">逻辑</span>
+          <span class="game-tag" data-i18n-key="hero.tags.relax">舒压</span>
+        </div>
+        <h1 data-i18n-key="hero.title">极光灯阵</h1>
+        <p data-i18n-key="hero.description">
+          点击棋盘翻转灯面，解开极光主题的 5×5 灯阵谜题。每一步都会影响相邻灯光，考验你的推理与节奏掌控。
+        </p>
+        <div class="game-meta">
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 4h16v16H4z" />
+            </svg>
+            <span data-i18n-key="hero.meta.grid">5×5 灯阵</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span data-i18n-key="hero.meta.moves">统计步数</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m9 9 3 3 7-7" />
+            </svg>
+            <span data-i18n-key="hero.meta.undo">支持重置</span>
+          </span>
+        </div>
+      </header>
+
+      <section class="game-panel" id="play">
+        <div class="game-panel-header">
+          <h2 data-i18n-key="panel.heading">立即开局</h2>
+          <p data-i18n-key="panel.description">
+            点击任意灯面将其与上下左右相邻灯同时切换状态。让棋盘回归全暗即可获胜，试着用最少的步数解开谜题。
+          </p>
+        </div>
+
+        <div class="lights-layout">
+          <div class="lights-stage">
+            <div
+              id="lights-grid"
+              class="lights-grid"
+              role="grid"
+              aria-label="极光灯阵棋盘"
+              aria-describedby="lights-status"
+            ></div>
+            <p id="lights-status" class="lights-status" data-i18n-key="game.status.ready">
+              点击“开始新局”生成随机灯阵。
+            </p>
+          </div>
+          <aside class="lights-sidebar">
+            <div class="lights-scorecard">
+              <h3 data-i18n-key="scoreboard.heading">进度追踪</h3>
+              <div class="score-row">
+                <span data-i18n-key="panel.moves">步数</span>
+                <strong id="moves-value">0</strong>
+              </div>
+              <div class="score-row">
+                <span data-i18n-key="panel.best">最佳纪录</span>
+                <strong id="best-value">—</strong>
+              </div>
+            </div>
+            <div class="lights-buttons">
+              <button class="button button-primary" type="button" id="new-game-btn" data-i18n-key="controls.new">开始新局</button>
+              <button class="button button-ghost" type="button" id="reset-btn" data-i18n-key="controls.reset">重置灯面</button>
+            </div>
+            <p class="lights-note" data-i18n-key="panel.note">
+              提示：棋盘总能被解开。遇到卡关时可点击“重置灯面”恢复当前局面或重新开局。
+            </p>
+          </aside>
+        </div>
+
+        <div class="lights-rules" id="rules">
+          <h3 data-i18n-key="rules.heading">玩法说明</h3>
+          <ul>
+            <li data-i18n-key="rules.item1">每次点击会翻转目标灯与其上下左右相邻灯的状态。</li>
+            <li data-i18n-key="rules.item2">棋盘所有灯熄灭即达成胜利，可记录最少步数挑战自己。</li>
+            <li data-i18n-key="rules.item3">最佳纪录会保存在本地浏览器，可随时刷新或清空。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        © <span id="game-year"></span>
+        <span data-i18n-key="footer.tagline">极光灯阵。</span>
+      </footer>
+    </div>
+
+    <script src="./lights-out.js" data-gamepart=""></script>
+  </body>
+</html>

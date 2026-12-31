@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><script data-watch="v1" data-parts="5" data-gated="no">// Count actual script and style load events. Show an indeterminate bar for startup and navigation.
+(()=>{
+ const cfg=document.currentScript.dataset
+ const target=Number(cfg.parts)
+ let done=0, problem=false, timer, panel, root, hold=cfg.gated==='yes'
+ const en=document.documentElement.lang==='en'
+ const say=(cn,us)=>en?us:cn
+ const prepare=()=>{
+  if(root||!document.body)return
+  panel=document.createElement('div')
+  panel.style.cssText='position:fixed;inset:auto 12px 16px;z-index:2147483646;pointer-events:none;display:flex;justify-content:center'
+  document.body.append(panel)
+  root=panel.attachShadow({mode:'open'})
+  root.innerHTML='<style>section{pointer-events:auto;background:#261d1a;color:#fff8e8;border-radius:12px;padding:12px 18px;max-width:min(86vw,28rem);font:15px/1.4 system-ui;text-align:center}progress[hidden]{display:none}progress{display:block;width:100%;height:9px;margin-top:6px;accent-color:#ffc15e}button,a{display:inline-block;background:#ffe5af;border-radius:8px;color:#342017;border:0;cursor:pointer;margin:10px 4px 0;font:600 14px system-ui;padding:10px}</style><section role="status" aria-live="polite"><span></span><progress></progress><div hidden><button type="button">重试 · Retry</button><a href="/">游戏首页 · Home</a></div></section>'
+  root.querySelector('button').onclick=()=>location.reload()
+ }
+ const hide=()=>{if(!problem){clearTimeout(timer);panel?.remove();root=panel=null}}
+ function show(text,bounded=false){
+  prepare()
+  if(!root)return
+  root.querySelector('span').textContent=text
+  const p=root.querySelector('progress')
+  p.setAttribute('aria-label',text)
+  if(bounded){p.max=target;p.value=done}else p.removeAttribute('value')
+ }
+ function fail(){
+  problem=true;hold=false;clearTimeout(timer)
+  show(say('加载未完成，请检查网络或浏览器设置。','Loading failed. Check your network or browser settings.'))
+  if(root){root.querySelector('div').hidden=false;root.querySelector('progress').hidden=true}
+ }
+ function update(){
+  if(hold)return
+  if(problem)return fail()
+  if(done<target){show(say('正在加载资源','Loading files')+' '+done+' / '+target,true);return}
+  if(document.readyState==='complete'&&(!cfg.arena||document.getElementById('wait')?.hidden))hide()
+  else show(say('正在准备画面…','Preparing the screen…'))
+ }
+ function begin(){hold=false;clearTimeout(timer);timer=setTimeout(fail,45000);update()}
+ const part=e=>e.target?.hasAttribute?.('data-gamepart')
+ document.addEventListener('load',e=>{if(part(e)){done++;update()}},true)
+ window.addEventListener('error',e=>{if(part(e)||e.error)fail()},true)
+ document.addEventListener('readystatechange',update)
+ window.addEventListener('load',update)
+ window.addEventListener('pageshow',()=>{if(!problem)update()})
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]')
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.origin!==location.origin||a.pathname===location.pathname)return
+  clearTimeout(timer);timer=setTimeout(fail,30000)
+  show(say('正在打开…','Opening…'))
+ })
+ window.gameLoad={begin,fail,update}
+
+ if(self===top)window.addEventListener('load',()=>{
+  const tip=document.createElement('div')
+  tip.setAttribute('role','status')
+  tip.id='progress-note'
+  tip.textContent=(document.documentElement.lang||'').startsWith('en')?'Saves from the original site won’t sync automatically.':'原站存档不会自动同步。'
+  tip.style.cssText='position:fixed;z-index:2147483630;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:7px;pointer-events:none;text-align:center;width:max-content;max-width:90vw;padding:6px 12px;color:#fff9ec;background:#231e1bf2;font:14px/1.45 system-ui'
+  document.body.append(tip)
+  setTimeout(()=>tip.remove(),6500)
+ },{once:true})
+
+ if(!hold)begin()
+})()
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>像素贪吃蛇</title>
+    <meta
+      name="description"
+      content="玩像素贪吃蛇，支持键盘与触控操作的经典贪吃蛇小游戏，纯前端实现。"
+    />
+    <link rel="stylesheet" href="../styles/base.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/home.css"  data-gamepart="">
+    <link rel="stylesheet" href="../styles/game-detail.css"  data-gamepart="">
+    <link rel="stylesheet" href="./snake.css"  data-gamepart="">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23542621%22/%3E%3Cpath d=%22M11 7L25 16L11 25Z%22 fill=%22%23fff3dc%22/%3E%3C/svg%3E"></head>
+  <body>
+    <div class="game-app">
+      <div class="game-topbar">
+        <a class="crumbs" href="/#more" data-i18n-key="crumbs.home">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="16" height="16">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m15 19-7-7 7-7" />
+          </svg>
+          返回小游戏
+        </a>
+        <div class="game-top-actions">
+          <button class="lang-toggle" type="button" aria-label="切换中文与英文界面" data-i18n-key="controls.toggle">
+            中 / EN
+          </button>
+          <nav class="site-links" aria-label="作者链接" data-i18n-key="nav.links">
+            <a
+              class="icon-link"
+              href="https://jinchen.space"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="作者主页"
+              data-i18n-key="nav.author"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                  d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.5 9h17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <header class="game-hero">
+        <div class="game-tags">
+          <span class="game-tag" data-i18n-key="hero.tags.arcade">街机</span>
+          <span class="game-tag" data-i18n-key="hero.tags.reflex">反应</span>
+          <span class="game-tag" data-i18n-key="hero.tags.classic">经典</span>
+        </div>
+        <h1 data-i18n-key="hero.title">像素贪吃蛇</h1>
+        <p data-i18n-key="hero.description">
+          经典玩法与现代界面结合：随时随地开启一局贪吃蛇，享受顺滑的操作手感与渐进式速度挑战，刷新属于你的最高分。
+        </p>
+        <div class="game-meta">
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 18v4m7-16-3 16H8L5 6" />
+            </svg>
+            <span data-i18n-key="hero.meta.pure">纯前端实现</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15.5a6.75 6.75 0 1 0 0-13.5 6.75 6.75 0 0 0 0 13.5Zm0 0V22" />
+            </svg>
+            <span data-i18n-key="hero.meta.static">即开即玩</span>
+          </span>
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 7h8m-6 10 2 2 2-2" />
+            </svg>
+            <span data-i18n-key="hero.meta.mobile">键盘与触控皆可上手</span>
+          </span>
+        </div>
+      </header>
+
+      <section class="game-panel">
+        <div class="game-panel-header">
+          <h2 data-i18n-key="panel.heading">立即游玩</h2>
+          <p data-i18n-key="panel.description">
+            使用方向键或触控按键控制贪吃蛇，收集能量方块即可加分。速度会随着成绩逐渐提升，合理规划路线才能生存更久。
+          </p>
+        </div>
+
+        <div class="snake-layout">
+          <div class="snake-stage">
+            <canvas id="snake-board" width="420" height="420" role="img" aria-label="像素贪吃蛇棋盘"></canvas>
+            <p id="snake-status" class="snake-status" data-i18n-key="game.status.ready">准备就绪，按下开始键开启挑战。</p>
+          </div>
+          <aside class="snake-sidebar">
+            <div class="snake-scorecard">
+              <h3 data-i18n-key="scoreboard.heading">实时数据</h3>
+              <div class="score-row">
+                <span data-i18n-key="panel.score">得分</span>
+                <strong id="score-value">0</strong>
+              </div>
+              <div class="score-row">
+                <span data-i18n-key="panel.speed">速度</span>
+                <strong id="speed-value">1.0×</strong>
+              </div>
+            </div>
+            <div class="snake-buttons">
+              <button class="button button-primary" type="button" id="start-btn" data-i18n-key="controls.start">开始</button>
+              <button class="button button-ghost" type="button" id="pause-btn" data-i18n-key="controls.pause">暂停</button>
+              <button class="button button-ghost" type="button" id="reset-btn" data-i18n-key="controls.reset">重开</button>
+            </div>
+            <div class="snake-dpad" role="group" aria-label="触控方向控制" data-i18n-key="touch.group">
+              <span aria-hidden="true"></span>
+              <button class="dpad-button" type="button" data-direction="up" data-i18n-key="touch.up">↑</button>
+              <span aria-hidden="true"></span>
+              <button class="dpad-button" type="button" data-direction="left" data-i18n-key="touch.left">←</button>
+              <span aria-hidden="true"></span>
+              <button class="dpad-button" type="button" data-direction="right" data-i18n-key="touch.right">→</button>
+              <span aria-hidden="true"></span>
+              <button class="dpad-button" type="button" data-direction="down" data-i18n-key="touch.down">↓</button>
+              <span aria-hidden="true"></span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="snake-tips">
+          <h3 data-i18n-key="tips.heading">玩法提示</h3>
+          <ul>
+            <li data-i18n-key="tips.item1">贪吃蛇不能穿越墙体或碰到自身，请提前规划转向路线。</li>
+            <li data-i18n-key="tips.item2">每吃到 1 个能量方块得 1 分，并小幅提升移动速度。</li>
+            <li data-i18n-key="tips.item3">移动端玩家可使用触控方向键；长按可持续朝该方向移动。</li>
+          </ul>
+        </div>
+
+        <p class="game-panel-note" data-i18n-key="panel.note">
+          小提示：若按键无响应，请先点击游戏区域以获取焦点。Safari、Chrome、Edge 最新版本均已通过测试。
+        </p>
+      </section>
+
+      <footer class="game-footer">
+        © <span id="game-year"></span>
+        <span data-i18n-key="footer.tagline">像素贪吃蛇。</span>
+      </footer>
+    </div>
+
+    <script src="./snake.js" data-gamepart=""></script>
+  </body>
+</html>

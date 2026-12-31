@@ -1,0 +1,195 @@
+{
+  "snapshotUTC": "2026-12-31T01:05:59.848362+00:00",
+  "previousCheckUTC": "2026-12-31T00:56:05.962404+00:00",
+  "oldCommit": "5ae79bad0bb9110def09ad473637756298192201",
+  "files": [
+    {
+      "path": "games/lights-out/index.html",
+      "url": "https://play.jinchen.space/games/lights-out/",
+      "sha256": "530deda4e1acfdde5719e31253dbed98176973f564ffc059dfcb854ff136c938",
+      "bytes": 10799,
+      "legacyPath": "games/lights-out/index.html",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/lights-out/",
+      "legacySha256": "395221122616d300546627210b94062181252fdc1d5b52c19636e81669ece77e",
+      "dependencies": [
+        "games/styles/base.css",
+        "games/styles/home.css",
+        "games/styles/game-detail.css",
+        "games/lights-out/lights-out.css",
+        "games/lights-out/lights-out.js"
+      ],
+      "navigation": [
+        "/#more",
+        "https://jinchen.space",
+        "/"
+      ],
+      "inlineIcon": true
+    },
+    {
+      "path": "games/lights-out/lights-out.css",
+      "url": "https://play.jinchen.space/games/lights-out/lights-out.css",
+      "sha256": "ba2d7537ed05891fbac638d7094c885818893624551f574f8c26395cefb2ff79",
+      "bytes": 3872,
+      "legacyPath": "games/lights-out/lights-out.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/lights-out/lights-out.css",
+      "legacySha256": "ba2d7537ed05891fbac638d7094c885818893624551f574f8c26395cefb2ff79"
+    },
+    {
+      "path": "games/lights-out/lights-out.js",
+      "url": "https://play.jinchen.space/games/lights-out/lights-out.js",
+      "sha256": "8d9c4860086eb9ff078df37efbea0f9051e75a091c4e91a8a6a99f2a6265aee7",
+      "bytes": 11703,
+      "legacyPath": "games/lights-out/lights-out.js",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/lights-out/lights-out.js",
+      "legacySha256": "82ed2de7501a723027b59a68d689a2151be88a3f7e751adb4ecb5412d828948d"
+    },
+    {
+      "path": "games/magic-tower/index.html",
+      "url": "https://play.jinchen.space/games/magic-tower/",
+      "sha256": "e3d853b5c44b9a46baa3b55fdef255386301e2aa9b7855277a76a2ef08d74c88",
+      "bytes": 17526,
+      "legacyPath": "games/magic-tower/index.html",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/magic-tower/",
+      "legacySha256": "ebddca2fd56573bb3cfcd0ab68cf7de26eb7939a3a195a92ad9f41307bf563f1",
+      "dependencies": [
+        "games/styles/base.css",
+        "games/styles/home.css",
+        "games/styles/game-detail.css",
+        "games/magic-tower/magic-tower.css",
+        "games/magic-tower/magic-tower.js"
+      ],
+      "navigation": [
+        "/#more",
+        "https://jinchen.space",
+        "/"
+      ],
+      "inlineIcon": true
+    },
+    {
+      "path": "games/magic-tower/magic-tower.css",
+      "url": "https://play.jinchen.space/games/magic-tower/magic-tower.css",
+      "sha256": "5b8d74c519a6f0b4c712233f17537d3b9bea92ebbe0870ec3a8526fc8a43dc3e",
+      "bytes": 9415,
+      "legacyPath": "games/magic-tower/magic-tower.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/magic-tower/magic-tower.css",
+      "legacySha256": "ce13472abbcbdfc65edaf0c1850290a0b1672ae04205f88b3b6815fbc80e0a32"
+    },
+    {
+      "path": "games/magic-tower/magic-tower.js",
+      "url": "https://play.jinchen.space/games/magic-tower/magic-tower.js",
+      "sha256": "baef52bb9fec174b91d9c5e45a19dbe0ca3af4800222ae2ff906c41d010da9de",
+      "bytes": 66432,
+      "legacyPath": "games/magic-tower/magic-tower.js",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/magic-tower/magic-tower.js",
+      "legacySha256": "ff23c3d2bedccf48650c7f8f9a9610a9e9687bcb5ac586c614cc72c2270aa581"
+    },
+    {
+      "path": "games/snake/index.html",
+      "url": "https://play.jinchen.space/games/snake/",
+      "sha256": "fca5e822e4406ce6f798225d3f7f2a9463f0a0217ee3a3df5d730a639e5c551b",
+      "bytes": 11693,
+      "legacyPath": "games/snake/index.html",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/snake/",
+      "legacySha256": "f4807a87013d990198eb7f01799b71c6a815aa36f6598f9ac3a5f511175113cd",
+      "dependencies": [
+        "games/styles/base.css",
+        "games/styles/home.css",
+        "games/styles/game-detail.css",
+        "games/snake/snake.css",
+        "games/snake/snake.js"
+      ],
+      "navigation": [
+        "/#more",
+        "https://jinchen.space",
+        "/"
+      ],
+      "inlineIcon": true
+    },
+    {
+      "path": "games/snake/snake.css",
+      "url": "https://play.jinchen.space/games/snake/snake.css",
+      "sha256": "7a2acbac1c33eb4c331783ef8e5f693fb5da3ae84110778d2b312f2e48d5afa0",
+      "bytes": 3877,
+      "legacyPath": "games/snake/snake.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/snake/snake.css",
+      "legacySha256": "7a2acbac1c33eb4c331783ef8e5f693fb5da3ae84110778d2b312f2e48d5afa0"
+    },
+    {
+      "path": "games/snake/snake.js",
+      "url": "https://play.jinchen.space/games/snake/snake.js",
+      "sha256": "935dd5d553e4dce56a8272df1342111ec22eda7d04555f9edde59352e89e2701",
+      "bytes": 17868,
+      "legacyPath": "games/snake/snake.js",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/snake/snake.js",
+      "legacySha256": "021a427e8cccf9d0031f9ae7ee37464ccb14831907367aaeba892fe35180c5a9"
+    },
+    {
+      "path": "games/ten-drops/index.html",
+      "url": "https://play.jinchen.space/games/ten-drops/",
+      "sha256": "ebed6c414c6cd4c1faf30f74172e89513fb81f6b002508e3773f5e9ebd6c79fb",
+      "bytes": 10804,
+      "legacyPath": "games/ten-drops/index.html",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/ten-drops/",
+      "legacySha256": "b99d62750360c5aad07a91223a24b92c11262782f3fcbc37096b027f51468ffa",
+      "dependencies": [
+        "games/styles/base.css",
+        "games/styles/home.css",
+        "games/styles/game-detail.css",
+        "games/ten-drops/ten-drops.css",
+        "games/ten-drops/ten-drops.js"
+      ],
+      "navigation": [
+        "/#more",
+        "https://jinchen.space",
+        "/"
+      ],
+      "inlineIcon": true
+    },
+    {
+      "path": "games/ten-drops/ten-drops.css",
+      "url": "https://play.jinchen.space/games/ten-drops/ten-drops.css",
+      "sha256": "b874a9a9d59114f48ffcc459b6111f88fda36423ef0e3b79817dd73ae1213fd6",
+      "bytes": 3698,
+      "legacyPath": "games/ten-drops/ten-drops.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/ten-drops/ten-drops.css",
+      "legacySha256": "b874a9a9d59114f48ffcc459b6111f88fda36423ef0e3b79817dd73ae1213fd6"
+    },
+    {
+      "path": "games/ten-drops/ten-drops.js",
+      "url": "https://play.jinchen.space/games/ten-drops/ten-drops.js",
+      "sha256": "c151ecc5b68054366428f9ad9f78f1b7755d2837e875045ee3b7a8d8d201d71d",
+      "bytes": 13357,
+      "legacyPath": "games/ten-drops/ten-drops.js",
+      "legacyUrl": "https://jinchen.space/WebGameStation/games/ten-drops/ten-drops.js",
+      "legacySha256": "fb944bbfe8f2a863f433482c4609ff81c7bd4f51bebcf2c52f0a39f0cbcf97da"
+    },
+    {
+      "path": "games/styles/base.css",
+      "url": "https://play.jinchen.space/games/styles/base.css",
+      "sha256": "7650316b491c550e4dc0b54f989bcac0a98ddd8ba9f1ce19b526182d50661d2c",
+      "bytes": 2143,
+      "legacyPath": "styles/base.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/styles/base.css",
+      "legacySha256": "7650316b491c550e4dc0b54f989bcac0a98ddd8ba9f1ce19b526182d50661d2c"
+    },
+    {
+      "path": "games/styles/game-detail.css",
+      "url": "https://play.jinchen.space/games/styles/game-detail.css",
+      "sha256": "d0feea84e0689d505e27c113145041d473e2e3cc101b115ce979945a03da2c16",
+      "bytes": 2676,
+      "legacyPath": "styles/game-detail.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/styles/game-detail.css",
+      "legacySha256": "d0feea84e0689d505e27c113145041d473e2e3cc101b115ce979945a03da2c16"
+    },
+    {
+      "path": "games/styles/home.css",
+      "url": "https://play.jinchen.space/games/styles/home.css",
+      "sha256": "fea52c1e33154198dc21e7707945d5b99aa62b91d0be003db865b143e5ca9519",
+      "bytes": 8678,
+      "legacyPath": "styles/home.css",
+      "legacyUrl": "https://jinchen.space/WebGameStation/styles/home.css",
+      "legacySha256": "fea52c1e33154198dc21e7707945d5b99aa62b91d0be003db865b143e5ca9519"
+    }
+  ],
+  "sharedInlineScriptSHA256": "488fe139c8549a4d2de5bdcca4848fd5991e4e3f2874c704f7e99d6d25ea00d7"
+}
